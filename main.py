@@ -56,6 +56,9 @@ def main() -> None:
     text = ENTRY_TEXT
     assert 1 <= len(text) <= 160, "entry must be 1-160 characters"
     assert text.strip(), "entry must not be only whitespace"
+    # One line only: the judge reads a single text and the gate counts
+    # characters, so a stray newline would break the one-line pitch.
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
